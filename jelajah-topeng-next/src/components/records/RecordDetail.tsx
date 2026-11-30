@@ -55,6 +55,15 @@ export default function RecordDetail({
         </div>
       ) : (
         <dl className="mt-5 space-y-3 text-sm">
+          {kind === "notification" && item.imageUrl && (
+            <NextImage
+              src={item.imageUrl}
+              alt={"Foto " + item.name}
+              width={640}
+              height={360}
+              className="max-h-64 w-full rounded-xl border border-slate-200 object-cover"
+            />
+          )}
           <div>
             <dt className="text-xs text-slate-400">{profile.fields[0]}</dt>
             <dd className="font-semibold text-slate-800">{item.name}</dd>

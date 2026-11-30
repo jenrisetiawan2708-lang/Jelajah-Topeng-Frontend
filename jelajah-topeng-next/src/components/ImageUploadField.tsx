@@ -10,9 +10,13 @@ const MAX_SIZE = 4 * 1024 * 1024; // 4 MB
 export default function ImageUploadField({
   value,
   onChange,
+  label = "Gambar yang relevan",
+  alt = "Pratinjau gambar game",
 }: {
   value: string;
   onChange: (url: string) => void;
+  label?: string;
+  alt?: string;
 }) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -52,7 +56,7 @@ export default function ImageUploadField({
 
   return (
     <div className="block text-sm font-medium text-slate-700">
-      <label htmlFor={id}>Gambar yang relevan</label>
+      <label htmlFor={id}>{label}</label>
       <input
         id={id}
         ref={inputRef}
@@ -81,7 +85,7 @@ export default function ImageUploadField({
         <div className="mt-3 space-y-2">
           <NextImage
             src={value}
-            alt="Pratinjau gambar game"
+            alt={alt}
             width={640}
             height={360}
             className="h-52 w-full rounded-xl border border-slate-200 object-cover"
