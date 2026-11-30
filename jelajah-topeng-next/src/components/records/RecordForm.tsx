@@ -318,6 +318,24 @@ export default function RecordForm({
             <FieldError message={fieldError("amount")} />
           </label>
 
+          {kind === "notification" && (
+            <>
+              <ImageUploadField
+                value={imageUrl}
+                label="Foto notifikasi (opsional)"
+                alt="Pratinjau foto notifikasi"
+                onChange={(url) =>
+                  setValue("imageUrl", url, { shouldValidate: true, shouldDirty: true })
+                }
+              />
+              <p className="-mt-2 text-xs text-slate-400">
+                Tanpa foto, notifikasi hanya muncul di lonceng aplikasi. Dengan foto, notifikasi
+                juga muncul di bagian Aktivitas di Beranda.
+              </p>
+              <FieldError message={fieldError("imageUrl")} />
+            </>
+          )}
+
           <label className="block text-sm font-medium text-slate-700">
             Status
             <select
