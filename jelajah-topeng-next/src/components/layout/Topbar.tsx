@@ -17,7 +17,7 @@ type Result = {
 };
 
 // Seberapa sering jumlah notifikasi dicek ulang ke server (milidetik).
-const NOTIFICATION_POLL_MS = 30_000;
+const NOTIFICATION_POLL_MS = 15_000;
 
 function findResults(rawQuery: string, index: SearchEntry[]): Result[] {
   const q = rawQuery.trim().toLowerCase();
