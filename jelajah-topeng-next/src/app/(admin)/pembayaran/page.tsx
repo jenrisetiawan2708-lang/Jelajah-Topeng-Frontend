@@ -1,15 +1,15 @@
 import PaymentPanel from "@/components/PaymentPanel";
-import RecordRoute from "@/components/records/RecordRoute";
+import PageHeader from "@/components/ui/PageHeader";
+import { MENU_BY_ID } from "@/lib/menu";
 
-export default function PembayaranPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string }>;
-}) {
+// Transaksi dibuat otomatis saat pengunjung membayar lewat Midtrans di aplikasi mobile,
+// jadi halaman ini hanya memantau (tanpa "Tambah Data Baru").
+export default function PembayaranPage() {
+  const menu = MENU_BY_ID.payment;
+
   return (
-    <div className="space-y-8">
-      {/* Header + statistik + daftar data dulu, supaya bagian atas sama dengan halaman lain */}
-      <RecordRoute kind="payment" searchParams={searchParams} />
+    <div className="space-y-6">
+      <PageHeader title={menu.title} description={menu.description} />
       <PaymentPanel />
     </div>
   );
